@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
 import com.github.damontecres.wholphin.data.filter.filterOptionsFor
@@ -174,6 +175,7 @@ private fun LazyListScope.addAdditionalConfig(
                 var showDialog by remember { mutableStateOf(false) }
                 val title = config.title ?: library?.name ?: stringResource(R.string.unknown)
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     onClick = { showDialog = true },
                     headlineContent = {
@@ -224,6 +226,7 @@ private fun LazyListScope.addAdditionalConfig(
                     }
                 var showDialog by remember { mutableStateOf(false) }
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     onClick = { showDialog = true },
                     headlineContent = {
@@ -270,6 +273,7 @@ private fun LazyListScope.addAdditionalConfig(
                 val filterOptions = filterOptionsFor(library?.collectionType)
                 val filterCount = config.filter.countFilters(filterOptions)
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     onClick = { showDialog = true },
                     headlineContent = {
@@ -315,6 +319,7 @@ fun ByParentSortDialogContent(
     ) {
         items(sortOptions) { sort ->
             ListItem(
+                scale = ListItemDefaults.scale(focusedScale = 1f),
                 selected = sort == current.sort,
                 onClick = { onClick.invoke(sort) },
                 leadingContent = {
@@ -348,7 +353,7 @@ internal object Options {
     val ViewOptionsCardHeight =
         AppSliderPreference<HomeRowViewOptions>(
             title = R.string.height,
-            defaultValue = Cards.HEIGHT_2X3_DP.toLong(),
+            defaultValue = HomeRowViewOptions.DEFAULT_HEIGHT_DP.toLong(),
             min = 64L,
             max = Cards.HEIGHT_2X3_DP + 64L,
             interval = 4,
@@ -358,7 +363,7 @@ internal object Options {
     val ViewOptionsSpacing =
         AppSliderPreference<HomeRowViewOptions>(
             title = R.string.spacing,
-            defaultValue = 16,
+            defaultValue = 14,
             min = 0,
             max = 32,
             interval = 2,
@@ -369,7 +374,7 @@ internal object Options {
     val ViewOptionsContentScale =
         AppChoicePreference<HomeRowViewOptions, PrefContentScale>(
             title = R.string.global_content_scale,
-            defaultValue = PrefContentScale.FIT,
+            defaultValue = PrefContentScale.CROP,
             displayValues = R.array.content_scale,
             getter = { it.contentScale },
             setter = { viewOptions, value -> viewOptions.copy(contentScale = value) },
@@ -440,7 +445,7 @@ internal object Options {
     val ViewOptionsEpisodeContentScale =
         AppChoicePreference<HomeRowViewOptions, PrefContentScale>(
             title = R.string.global_content_scale,
-            defaultValue = PrefContentScale.FIT,
+            defaultValue = PrefContentScale.CROP,
             displayValues = R.array.content_scale,
             getter = { it.episodeContentScale },
             setter = { viewOptions, value -> viewOptions.copy(episodeContentScale = value) },

@@ -254,14 +254,14 @@ const val SUPPORTED_HOME_PAGE_SETTINGS_VERSION = 1
  */
 @Serializable
 data class HomeRowViewOptions(
-    val heightDp: Int = Cards.HEIGHT_2X3_DP,
-    val spacing: Int = 16,
-    val contentScale: PrefContentScale = PrefContentScale.FILL,
+    val heightDp: Int = DEFAULT_HEIGHT_DP,
+    val spacing: Int = 14,
+    val contentScale: PrefContentScale = PrefContentScale.CROP,
     val aspectRatio: AspectRatio = AspectRatio.TALL,
     val imageType: ViewOptionImageType = ViewOptionImageType.PRIMARY,
-    val showTitles: Boolean = false,
+    val showTitles: Boolean = true,
     val useSeries: Boolean = true,
-    val episodeContentScale: PrefContentScale = PrefContentScale.FILL,
+    val episodeContentScale: PrefContentScale = PrefContentScale.CROP,
     val episodeAspectRatio: AspectRatio = AspectRatio.TALL,
     val episodeImageType: ViewOptionImageType = ViewOptionImageType.PRIMARY,
 ) {
@@ -275,6 +275,8 @@ data class HomeRowViewOptions(
         )
 
     companion object {
+        const val DEFAULT_HEIGHT_DP = 164
+
         val genreDefault =
             HomeRowViewOptions(
                 heightDp = Cards.HEIGHT_EPISODE,

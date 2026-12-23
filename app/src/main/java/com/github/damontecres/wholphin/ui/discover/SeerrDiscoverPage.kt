@@ -443,8 +443,6 @@ fun SeerrDiscoverPage(
             quickDetails = details,
             timeRemaining = null,
             endsAt = null,
-            showLogo = preferences.appPreferences.interfacePreferences.showLogos,
-            logoImageUrl = focusedItem?.logoUrl,
             modifier =
                 Modifier
                     .padding(

@@ -52,6 +52,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.state.rememberCurrentMediaItemState
 import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -73,10 +74,10 @@ import com.github.damontecres.wholphin.ui.playback.overlay.BottomDialog
 import com.github.damontecres.wholphin.ui.playback.overlay.BottomDialogItem
 import com.github.damontecres.wholphin.ui.tryRequestFocus
 import com.github.damontecres.wholphin.util.LoadingState
-import kotlinx.coroutines.delay
-import org.jellyfin.sdk.model.extensions.ticks
 import java.util.Date
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
+import org.jellyfin.sdk.model.extensions.ticks
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -477,6 +478,7 @@ private fun RecordAudioRationaleDialog(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Button(
+                scale = ButtonDefaults.scale(focusedScale = 1f),
                 onClick = onClick,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -85,7 +84,6 @@ sealed interface ScreensaverItem {
     data class CurrentItem(
         val item: BaseItem,
         val backdropUrl: String,
-        val logoUrl: String?,
         val title: String,
     ) : ScreensaverItem
 }
@@ -170,43 +168,22 @@ fun AppScreensaverContent(
                             },
                 )
 
-                var logoError by remember(currentItem) { mutableStateOf(false) }
-                if (!logoError) {
-                    AsyncImage(
-                        model =
-                            ImageRequest
-                                .Builder(LocalContext.current)
-                                .data(currentItem?.logoUrl)
-                                .transitionFactory(CrossFadeFactory(750.milliseconds))
-                                .build(),
-                        contentDescription = "Logo",
-                        onError = {
-                            logoError = true
-                        },
-                        modifier =
-                            Modifier
-                                .align(Alignment.BottomStart)
-                                .size(width = 240.dp, height = 120.dp)
-                                .padding(16.dp),
+                Box(
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(16.dp)
+                            .fillMaxWidth(.5f)
+                            .fillMaxHeight(.3f),
+                ) {
+                    Text(
+                        text = currentItem?.title ?: "",
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.displaySmall,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.align(Alignment.BottomStart),
                     )
-                } else {
-                    Box(
-                        modifier =
-                            Modifier
-                                .align(Alignment.BottomStart)
-                                .padding(16.dp)
-                                .fillMaxWidth(.5f)
-                                .fillMaxHeight(.3f),
-                    ) {
-                        Text(
-                            text = currentItem?.title ?: "",
-                            color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.displaySmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.align(Alignment.BottomStart),
-                        )
-                    }
                 }
             }
         }

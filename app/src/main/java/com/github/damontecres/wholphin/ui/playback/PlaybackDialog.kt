@@ -37,6 +37,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.tv.material3.surfaceColorAtElevation
@@ -51,8 +52,8 @@ import com.github.damontecres.wholphin.ui.playback.overlay.BottomDialog
 import com.github.damontecres.wholphin.ui.playback.overlay.BottomDialogItem
 import com.github.damontecres.wholphin.ui.playback.overlay.PlaybackAction
 import com.github.damontecres.wholphin.ui.tryRequestFocus
-import kotlinx.coroutines.launch
 import kotlin.time.Duration
+import kotlinx.coroutines.launch
 
 enum class PlaybackDialogType {
     DEBUG,
@@ -371,6 +372,7 @@ fun SubtitleChoiceBottomDialog(
                     val interactionSource = remember { MutableInteractionSource() }
                     val focused by interactionSource.collectIsFocusedAsState()
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         selected = currentChoice == TrackIndex.DISABLED,
                         interactionSource = interactionSource,
                         onClick = {
@@ -402,6 +404,7 @@ fun SubtitleChoiceBottomDialog(
                 }
                 item {
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         selected = currentChoice == TrackIndex.ONLY_FORCED,
                         onClick = {
                             onSelectChoice(TrackIndex.ONLY_FORCED)
@@ -423,6 +426,7 @@ fun SubtitleChoiceBottomDialog(
                 itemsIndexed(choices) { index, choice ->
                     val interactionSource = remember { MutableInteractionSource() }
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         selected = choice.index == currentChoice,
                         onClick = {
                             onSelectChoice(choice.index)
@@ -447,6 +451,7 @@ fun SubtitleChoiceBottomDialog(
                     val interactionSource = remember { MutableInteractionSource() }
                     val focused by interactionSource.collectIsFocusedAsState()
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         selected = false,
                         enabled = hasDownloadPermission,
                         onClick = onSelectSearch,
@@ -527,6 +532,7 @@ fun StreamChoiceBottomDialog(
                 itemsIndexed(choices) { index, choice ->
                     val interactionSource = remember { MutableInteractionSource() }
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         selected = choice.index == currentChoice,
                         onClick = {
                             onDismissRequest()

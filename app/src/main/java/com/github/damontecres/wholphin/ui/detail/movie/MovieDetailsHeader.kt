@@ -20,12 +20,11 @@ import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
 import com.github.damontecres.wholphin.data.ChosenStreams
 import com.github.damontecres.wholphin.data.model.BaseItem
-import com.github.damontecres.wholphin.preferences.UserPreferences
 import com.github.damontecres.wholphin.ui.components.GenreText
 import com.github.damontecres.wholphin.ui.components.HeaderUtils
 import com.github.damontecres.wholphin.ui.components.OverviewText
 import com.github.damontecres.wholphin.ui.components.QuickDetails
-import com.github.damontecres.wholphin.ui.components.TitleOrLogo
+import com.github.damontecres.wholphin.ui.components.TitleText
 import com.github.damontecres.wholphin.ui.components.VideoStreamDetails
 import com.github.damontecres.wholphin.ui.isNotNullOrBlank
 import com.github.damontecres.wholphin.ui.letNotEmpty
@@ -35,7 +34,6 @@ import org.jellyfin.sdk.model.api.PersonKind
 
 @Composable
 fun MovieDetailsHeader(
-    preferences: UserPreferences,
     movie: BaseItem,
     chosenStreams: ChosenStreams?,
     bringIntoViewRequester: BringIntoViewRequester,
@@ -50,9 +48,8 @@ fun MovieDetailsHeader(
         modifier = modifier,
     ) {
         // Title
-        TitleOrLogo(
+        TitleText(
             item = movie,
-            showLogo = preferences.appPreferences.interfacePreferences.showLogos,
             modifier =
                 Modifier
                     .fillMaxWidth(.75f)

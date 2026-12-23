@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -73,7 +74,7 @@ fun QuickDetailsText(
 ) = str?.let {
     Text(
         text = str,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = textStyle.color.takeOrElse { MaterialTheme.colorScheme.onSurface },
         style = textStyle,
         inlineContent = inlineContentMap,
         maxLines = 1,

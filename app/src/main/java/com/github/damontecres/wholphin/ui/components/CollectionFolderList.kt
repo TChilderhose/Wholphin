@@ -144,7 +144,6 @@ fun CollectionFolderViewScope.CollectionFolderList(
             ) {
                 CollectionFolderListDetails(
                     item = focusedItem,
-                    showLogo = true,
                     modifier =
                         Modifier
                             .fillMaxWidth(.33f)
@@ -214,7 +213,6 @@ fun CollectionFolderViewScope.CollectionFolderList(
 @Composable
 fun CollectionFolderListDetails(
     item: BaseItem?,
-    showLogo: Boolean,
     modifier: Modifier,
 ) {
     val imageUrlService = LocalImageUrlService.current
@@ -227,9 +225,8 @@ fun CollectionFolderListDetails(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier,
     ) {
-        SimpleTitleOrLogo(
+        CenteredTitleText(
             item,
-            showLogo,
             Modifier
                 .height(HeaderUtils.logoHeight)
                 .fillMaxWidth(),

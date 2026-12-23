@@ -317,7 +317,6 @@ fun MovieDetailsContent(
                             .bringIntoViewRequester(bringIntoViewRequester),
                 ) {
                     MovieDetailsHeader(
-                        preferences = preferences,
                         movie = movie,
                         chosenStreams = state.chosenStreams,
                         bringIntoViewRequester = bringIntoViewRequester,

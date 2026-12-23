@@ -1,6 +1,7 @@
 package com.github.damontecres.wholphin.test
 
 import com.github.damontecres.wholphin.data.model.HomeGetItemsFilter
+import com.github.damontecres.wholphin.data.model.BaseItem
 import com.github.damontecres.wholphin.data.model.HomeRowConfig
 import com.github.damontecres.wholphin.data.model.HomeRowViewOptions
 import com.github.damontecres.wholphin.data.model.KeyValueEntry
@@ -9,12 +10,17 @@ import com.github.damontecres.wholphin.services.HomeSettingsService
 import com.github.damontecres.wholphin.ui.AspectRatio
 import com.github.damontecres.wholphin.ui.components.ViewOptionImageType
 import com.github.damontecres.wholphin.ui.data.SortAndDirection
+import com.github.damontecres.wholphin.ui.main.HomeCardLabels
+import com.github.damontecres.wholphin.ui.main.homeCardCornerText
+import com.github.damontecres.wholphin.ui.main.homeCardLabels
 import io.mockk.mockk
 import kotlinx.serialization.json.Json
 import org.jellyfin.sdk.model.UUID
 import org.jellyfin.sdk.model.api.BaseItemKind
+import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.ItemSortBy
 import org.jellyfin.sdk.model.api.SortOrder
+import org.jellyfin.sdk.model.api.UserItemDataDto
 import org.junit.Assert
 import org.junit.Test
 import kotlin.reflect.KClass
@@ -85,6 +91,74 @@ class TestHomeRowSamples {
                     headers = listOf(KeyValueEntry("X-Header", "1234")),
                 ),
             )
+    }
+
+    @Test
+    fun `Home row scales default to crop and preserve explicit choices`() {
+        val defaults = Json.decodeFromString<HomeRowViewOptions>("{}")
+        Assert.assertEquals(PrefContentScale.CROP, defaults.contentScale)
+        Assert.assertEquals(PrefContentScale.CROP, defaults.episodeContentScale)
+
+        val selected = HomeRowViewOptions(contentScale = PrefContentScale.FILL, episodeContentScale = PrefContentScale.FIT)
+        Assert.assertEquals(selected, Json.decodeFromString<HomeRowViewOptions>(Json.encodeToString(selected)))
+    }
+
+    @Test
+    fun `Home cards move episode details below posters and retain unwatched counts`() {
+        val episode =
+            BaseItem(
+                BaseItemDto(
+                    id = UUID.randomUUID(),
+                    type = BaseItemKind.EPISODE,
+                    seriesName = "Show",
+                    name = "Episode title",
+                    parentIndexNumber = 4,
+                    indexNumber = 8,
+                ),
+            )
+        Assert.assertEquals(HomeCardLabels("Show", "Episode title", "S4 E8"), homeCardLabels(episode))
+        Assert.assertNull(homeCardCornerText(episode))
+        val withEpisodeTitle = BaseItem(episode.data.copy(name = "Show", episodeTitle = "Alternate title"))
+        Assert.assertEquals(HomeCardLabels("Show", "Alternate title", "S4 E8"), homeCardLabels(withEpisodeTitle))
+
+        val season =
+            BaseItem(
+                BaseItemDto(
+                    id = UUID.randomUUID(),
+                    type = BaseItemKind.SEASON,
+                    seriesName = "Show",
+                    name = "Season 1",
+                    userData =
+                        UserItemDataDto(
+                            playbackPositionTicks = 0L,
+                            playCount = 0,
+                            isFavorite = false,
+                            lastPlayedDate = null,
+                            played = false,
+                            key = "",
+                            itemId = UUID.randomUUID(),
+                            unplayedItemCount = 7,
+                        ),
+                ),
+            )
+        Assert.assertEquals(HomeCardLabels("Show", "Season 1", null), homeCardLabels(season))
+        Assert.assertEquals("7", homeCardCornerText(season))
+    }
+
+    @Test
+    fun `Home cards handle missing episode metadata and allow hiding titles`() {
+        val episode =
+            BaseItem(
+                BaseItemDto(
+                    id = UUID.randomUUID(),
+                    type = BaseItemKind.EPISODE,
+                    name = "Episode title",
+                    indexNumber = 3,
+                ),
+            )
+        Assert.assertEquals(HomeCardLabels("Episode title", null, "E3"), homeCardLabels(episode))
+        Assert.assertTrue(Json.decodeFromString<HomeRowViewOptions>("{}").showTitles)
+        Assert.assertFalse(Json.decodeFromString<HomeRowViewOptions>("""{"showTitles":false}""").showTitles)
     }
 
     @Test

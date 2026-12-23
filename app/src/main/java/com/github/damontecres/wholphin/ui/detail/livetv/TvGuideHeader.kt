@@ -23,7 +23,7 @@ import com.github.damontecres.wholphin.ui.components.HeaderUtils
 import com.github.damontecres.wholphin.ui.components.OverviewText
 import com.github.damontecres.wholphin.ui.components.QuickDetailsText
 import com.github.damontecres.wholphin.ui.components.StreamLabel
-import com.github.damontecres.wholphin.ui.components.TitleOrLogo
+import com.github.damontecres.wholphin.ui.components.TitleText
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoilApi::class)
@@ -40,10 +40,8 @@ fun TvGuideHeader(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             horizontalAlignment = Alignment.Start,
         ) {
-            TitleOrLogo(
+            TitleText(
                 title = program?.name ?: program?.id.toString(),
-                logoImageUrl = null,
-                showLogo = false,
                 modifier =
                     Modifier
                         .padding(start = HeaderUtils.startPadding)

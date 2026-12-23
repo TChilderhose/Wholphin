@@ -236,12 +236,10 @@ fun DiscoverMovieDetailsContent(
                             .bringIntoViewRequester(bringIntoViewRequester),
                 ) {
                     DiscoverMovieDetailsHeader(
-                        preferences = preferences,
                         movie = movie,
                         rating = rating,
                         bringIntoViewRequester = bringIntoViewRequester,
                         overviewOnClick = overviewOnClick,
-                        showLogo = preferences.appPreferences.interfacePreferences.showLogos,
                         modifier =
                             Modifier
                                 .fillMaxWidth()

@@ -62,7 +62,7 @@ import com.github.damontecres.wholphin.ui.components.HeaderUtils
 import com.github.damontecres.wholphin.ui.components.LoadingPage
 import com.github.damontecres.wholphin.ui.components.TabDetails
 import com.github.damontecres.wholphin.ui.components.TabRow
-import com.github.damontecres.wholphin.ui.components.TitleOrLogo
+import com.github.damontecres.wholphin.ui.components.TitleText
 import com.github.damontecres.wholphin.ui.formatSeasonNumber
 import com.github.damontecres.wholphin.ui.ifElse
 import com.github.damontecres.wholphin.ui.logTab
@@ -194,9 +194,8 @@ fun SeriesOverviewContent(
                             .padding(bottom = 4.dp)
                             .fillMaxWidth(),
                 )
-                TitleOrLogo(
+                TitleText(
                     item = series,
-                    showLogo = preferences.appPreferences.interfacePreferences.showLogos,
                     modifier = Modifier.padding(start = HeaderUtils.startPadding),
                 )
                 FocusedEpisodeHeader(

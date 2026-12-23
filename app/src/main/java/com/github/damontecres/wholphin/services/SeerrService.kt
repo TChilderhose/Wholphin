@@ -372,7 +372,7 @@ class SeerrService
                 releaseDate = toLocalDate(movie.releaseDate),
                 posterUrl = createImageUrl(ImageType.PRIMARY, movie.posterPath, movie.mediaInfo),
                 backDropUrl = createImageUrl(ImageType.BACKDROP, movie.backdropPath, movie.mediaInfo),
-                logoUrl = createImageUrl(ImageType.LOGO, null, movie.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = movie.mediaInfo?.jellyfinId,
             )
 
@@ -389,7 +389,7 @@ class SeerrService
                 releaseDate = toLocalDate(movie.releaseDate),
                 posterUrl = createImageUrl(ImageType.PRIMARY, movie.posterPath, movie.mediaInfo),
                 backDropUrl = createImageUrl(ImageType.BACKDROP, movie.backdropPath, movie.mediaInfo),
-                logoUrl = createImageUrl(ImageType.LOGO, null, movie.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = movie.mediaInfo?.jellyfinId,
             )
 
@@ -406,7 +406,7 @@ class SeerrService
                 releaseDate = toLocalDate(tv.firstAirDate),
                 posterUrl = createImageUrl(ImageType.PRIMARY, tv.posterPath, tv.mediaInfo),
                 backDropUrl = createImageUrl(ImageType.BACKDROP, tv.backdropPath, tv.mediaInfo),
-                logoUrl = createImageUrl(ImageType.LOGO, null, tv.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = tv.mediaInfo?.jellyfinId,
             )
 
@@ -423,7 +423,7 @@ class SeerrService
                 releaseDate = toLocalDate(tv.firstAirDate),
                 posterUrl = createImageUrl(ImageType.PRIMARY, tv.posterPath, tv.mediaInfo),
                 backDropUrl = createImageUrl(ImageType.BACKDROP, tv.backdropPath, tv.mediaInfo),
-                logoUrl = createImageUrl(ImageType.LOGO, null, tv.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = tv.mediaInfo?.jellyfinId,
             )
 
@@ -440,7 +440,7 @@ class SeerrService
                 releaseDate = toLocalDate(search.releaseDate ?: search.firstAirDate),
                 posterUrl = createImageUrl(ImageType.PRIMARY, search.posterPath, search.mediaInfo),
                 backDropUrl = createImageUrl(ImageType.BACKDROP, search.backdropPath, search.mediaInfo),
-                logoUrl = createImageUrl(ImageType.LOGO, null, search.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = search.mediaInfo?.jellyfinId,
             )
 
@@ -467,7 +467,7 @@ class SeerrService
                         credit.backdropPath,
                         credit.mediaInfo,
                     ),
-                logoUrl = createImageUrl(ImageType.LOGO, null, credit.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = credit.mediaInfo?.jellyfinId,
             )
 
@@ -494,7 +494,7 @@ class SeerrService
                         credit.backdropPath,
                         credit.mediaInfo,
                     ),
-                logoUrl = createImageUrl(ImageType.LOGO, null, credit.mediaInfo),
+                logoUrl = null,
                 jellyfinItemId = credit.mediaInfo?.jellyfinId,
             )
     }

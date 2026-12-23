@@ -15,7 +15,6 @@ import com.github.damontecres.wholphin.preferences.AppPreferences
 import com.github.damontecres.wholphin.services.BackdropService
 import com.github.damontecres.wholphin.services.FavoriteWatchManager
 import com.github.damontecres.wholphin.services.FilterOptionCache
-import com.github.damontecres.wholphin.services.ImageUrlService
 import com.github.damontecres.wholphin.services.KeyValueService
 import com.github.damontecres.wholphin.services.MediaManagementService
 import com.github.damontecres.wholphin.services.MusicService
@@ -66,7 +65,6 @@ import kotlinx.coroutines.withContext
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.libraryApi
 import org.jellyfin.sdk.model.api.BaseItemKind
-import org.jellyfin.sdk.model.api.ImageType
 import org.jellyfin.sdk.model.api.ItemSortBy
 import org.jellyfin.sdk.model.api.SortOrder
 import org.jellyfin.sdk.model.api.request.GetItemsRequest
@@ -89,7 +87,6 @@ class CollectionViewModel
         private val backdropService: BackdropService,
         private val keyValueService: KeyValueService,
         private val libraryDisplayInfoDao: LibraryDisplayInfoDao,
-        private val imageUrlService: ImageUrlService,
         private val musicService: MusicService,
         val serverReportService: ServerReportService,
         private val filterOptionCache: FilterOptionCache,
@@ -145,16 +142,9 @@ class CollectionViewModel
                             .content
                             .let { BaseItem(it, false) }
                     backdropService.submit(collection)
-                    val logoImageUrl =
-                        if (ImageType.LOGO in collection.data.imageTags.orEmpty()) {
-                            imageUrlService.getItemImageUrl(collection, ImageType.LOGO)
-                        } else {
-                            null
-                        }
                     _state.update {
                         it.copy(
                             collection = collection,
-                            logoImageUrl = logoImageUrl,
                         )
                     }
                     listenForStateUpdates()
@@ -513,5 +503,4 @@ data class CollectionState(
     val viewOptions: CollectionViewOptions = CollectionViewOptions(),
     val items: List<BaseItem?> = emptyList(),
     val separateItems: Map<BaseItemKind, HomeRowLoadingState> = emptyMap(),
-    val logoImageUrl: String? = null,
 )

@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -34,15 +34,19 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.tv.material3.MaterialTheme
@@ -70,28 +74,29 @@ import com.github.damontecres.wholphin.ui.components.FocusableItemRow
 import com.github.damontecres.wholphin.ui.components.HeaderUtils
 import com.github.damontecres.wholphin.ui.components.LoadingPage
 import com.github.damontecres.wholphin.ui.components.QuickDetails
-import com.github.damontecres.wholphin.ui.components.TitleOrLogo
-import com.github.damontecres.wholphin.ui.components.rememberLogoUrl
+import com.github.damontecres.wholphin.ui.components.TitleText
 import com.github.damontecres.wholphin.ui.data.ItemDetailsDialog
 import com.github.damontecres.wholphin.ui.data.ItemDetailsDialogInfo
 import com.github.damontecres.wholphin.ui.data.RowColumn
 import com.github.damontecres.wholphin.ui.data.rememberAddToPlaylistDialog
 import com.github.damontecres.wholphin.ui.indexOfFirstOrNull
 import com.github.damontecres.wholphin.ui.isNotNullOrBlank
+import com.github.damontecres.wholphin.ui.joinNotBlank
 import com.github.damontecres.wholphin.ui.nav.Destination
 import com.github.damontecres.wholphin.ui.playback.isPlayKeyUp
 import com.github.damontecres.wholphin.ui.playback.playable
 import com.github.damontecres.wholphin.ui.playback.scale
 import com.github.damontecres.wholphin.ui.rememberPosition
+import com.github.damontecres.wholphin.ui.seasonEpisode
 import com.github.damontecres.wholphin.ui.tryRequestFocus
 import com.github.damontecres.wholphin.ui.util.ScrollToTopBringIntoViewSpec
 import com.github.damontecres.wholphin.util.HomeRowLoadingState
 import com.github.damontecres.wholphin.util.LoadingState
+import kotlin.time.Duration
 import kotlinx.coroutines.delay
 import org.jellyfin.sdk.model.DateTime
 import org.jellyfin.sdk.model.api.BaseItemKind
 import timber.log.Timber
-import kotlin.time.Duration
 
 @Composable
 fun HomePage(
@@ -215,7 +220,7 @@ fun HomePage(
                 loadingState = refreshing,
                 showClock = preferences.appPreferences.interfacePreferences.showClock,
                 onUpdateBackdrop = viewModel::updateBackdrop,
-                showLogo = preferences.appPreferences.interfacePreferences.showLogos,
+                homeHero = true,
                 showViewMore = true,
                 onClickViewMore = onClickViewMore,
                 modifier = modifier,
@@ -259,18 +264,22 @@ fun HomePageContent(
     onClickPlay: (RowColumn, BaseItem) -> Unit,
     showClock: Boolean,
     onUpdateBackdrop: (BaseItem) -> Unit,
-    showLogo: Boolean,
     showViewMore: Boolean,
     modifier: Modifier = Modifier,
     loadingState: LoadingState? = null,
     listState: LazyListState = rememberLazyListState(),
     takeFocus: Boolean = true,
     showEmptyRows: Boolean = false,
+    homeHero: Boolean = false,
     headerComposable: @Composable (focusedItem: BaseItem?) -> Unit = { focusedItem ->
         HomePageHeader(
             item = focusedItem,
-            showLogo = showLogo,
-            modifier = HeaderUtils.modifier,
+            compact = true,
+            homeHero = homeHero,
+            modifier =
+                Modifier
+                    .padding(top = HeaderUtils.topPadding + if (homeHero) 18.dp else 0.dp, start = HeaderUtils.startPadding)
+                    .height(HeaderUtils.height - if (homeHero) 18.dp else 0.dp),
         )
     },
     onClickViewMore: (RowColumn, HomeRowLoadingState.Success) -> Unit = { _, _ -> },
@@ -409,6 +418,13 @@ fun HomePageContent(
                                                     .focusGroup()
                                                     .focusRequester(rowFocusRequesters[rowIndex]),
                                             horizontalPadding = viewOptions.spacing.dp,
+                                            contentHorizontalPadding = 8.dp,
+                                            titleSpacing = 10.dp,
+                                            titleStyle =
+                                                MaterialTheme.typography.titleMedium.copy(
+                                                    fontSize = 16.sp,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                ),
                                             cardContent = { index, item, cardModifier, onClick, onLongClick ->
                                                 val onFocus =
                                                     remember(rowIndex, index) {
@@ -516,29 +532,26 @@ fun HomePageContent(
 @Composable
 fun HomePageHeader(
     item: BaseItem?,
-    showLogo: Boolean,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    homeHero: Boolean = false,
 ) {
     val isEpisode = item?.type == BaseItemKind.EPISODE
     val title =
-        remember(item?.id) {
-            when (item?.type) {
-                BaseItemKind.EPISODE,
-                BaseItemKind.SEASON,
-                -> item.data.seriesName
+        when (item?.type) {
+            BaseItemKind.EPISODE,
+            BaseItemKind.SEASON,
+            -> item.data.seriesName?.takeIf { it.isNotBlank() } ?: item.name
 
-                else -> item?.title
-            }
+            else -> item?.title
         }
     val subtitle =
-        remember(item?.id) {
-            when (item?.type) {
-                BaseItemKind.SEASON,
-                BaseItemKind.EPISODE,
-                -> item.name
+        when (item?.type) {
+            BaseItemKind.SEASON,
+            BaseItemKind.EPISODE,
+            -> item.name?.takeIf { it != title }
 
-                else -> null
-            }
+            else -> null
         }
     HomePageHeader(
         title = title,
@@ -548,9 +561,9 @@ fun HomePageHeader(
         quickDetails = item?.ui?.quickDetails,
         timeRemaining = item?.timeRemainingOrRuntime,
         endsAt = item?.data?.endDate,
-        showLogo = showLogo,
-        logoImageUrl = rememberLogoUrl(item),
         modifier = modifier,
+        compact = compact,
+        homeHero = homeHero,
     )
 }
 
@@ -563,41 +576,94 @@ fun HomePageHeader(
     quickDetails: QuickDetailsData?,
     timeRemaining: Duration?,
     endsAt: DateTime?,
-    showLogo: Boolean,
-    logoImageUrl: String?,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    homeHero: Boolean = false,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(if (homeHero) 2.dp else 6.dp),
         modifier = modifier,
     ) {
-        TitleOrLogo(
-            title = title,
-            logoImageUrl = logoImageUrl,
-            showLogo = showLogo,
-            modifier = Modifier.fillMaxWidth(.75f),
-        )
+        if (homeHero) {
+            Text(
+                text = title ?: "",
+                color = Color.White,
+                style = MaterialTheme.typography.headlineSmall,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth(.75f),
+            )
+        } else {
+            TitleText(
+                title = title,
+                style =
+                    if (compact) {
+                        MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp)
+                    } else {
+                        MaterialTheme.typography.headlineSmall.copy(fontSize = 25.sp)
+                    },
+                maxHeight = if (compact) 40.dp else HeaderUtils.logoHeight,
+                modifier = Modifier.fillMaxWidth(.75f),
+            )
+        }
         Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (homeHero) 8.dp else 6.dp),
             modifier =
                 Modifier
-                    .fillMaxWidth(.6f),
+                    .fillMaxWidth(.75f),
         ) {
             if (subtitle != null) {
-                EpisodeName(subtitle)
+                if (homeHero) {
+                    Text(
+                        text = subtitle,
+                        color = Color.White.copy(alpha = .8f),
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                } else {
+                    EpisodeName(subtitle, fontSize = if (compact) 16.sp else 20.sp)
+                }
             }
-            QuickDetails(quickDetails, timeRemaining, endsAt = endsAt)
+            QuickDetails(
+                quickDetails,
+                timeRemaining,
+                textStyle =
+                    when {
+                        homeHero ->
+                            MaterialTheme.typography.bodyMedium.copy(
+                                color = Color.White.copy(alpha = .8f),
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp,
+                            )
+                        compact -> MaterialTheme.typography.bodyMedium
+                        else -> MaterialTheme.typography.titleSmall
+                    },
+                endsAt = endsAt,
+            )
+            val overviewHeight =
+                if (homeHero || (!compact && overviewTwoLines)) 48.dp else 60.dp
             val overviewModifier =
                 Modifier
                     .padding(0.dp)
-                    .height(48.dp + if (!overviewTwoLines) 12.dp else 0.dp)
-                    .width(400.dp)
+                    .height(overviewHeight)
+                    .widthIn(max = if (homeHero) 360.dp else 480.dp)
+                    .fillMaxWidth()
             if (overview.isNotNullOrBlank()) {
                 Text(
                     text = overview,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = if (overviewTwoLines) 2 else 3,
+                    style =
+                        if (homeHero) {
+                            MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 16.sp)
+                        } else {
+                            MaterialTheme.typography.bodyMedium
+                        },
+                    color = if (homeHero) Color.White.copy(alpha = .8f) else MaterialTheme.colorScheme.onSurface,
+                    maxLines = if (overviewTwoLines && !compact) 2 else 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = overviewModifier,
                 )
@@ -665,16 +731,25 @@ fun HomePageCardContent(
                         viewOptions.contentScale.scale
                     }
                 }
+            val cornerText = homeCardCornerText(item)
             if (viewOptions.showTitles) {
+                val labels = item?.let(::homeCardLabels)
                 BannerCardWithTitle(
-                    title = item?.title,
-                    subtitle = item?.subtitle,
+                    title = labels?.title,
+                    subtitle = labels?.subtitle,
+                    detail = labels?.detail,
+                    textAlign = TextAlign.Start,
+                    titleStyle = MaterialTheme.typography.bodyMedium,
+                    subtitleStyle = MaterialTheme.typography.bodySmall,
+                    secondaryTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .7f),
+                    hideEmptySubtitle = true,
+                    focusedScale = 1f,
+                    animateTextOnFocus = false,
                     item = item,
                     aspectRatio = ratio,
                     imageType = imageType,
                     imageContentScale = scale,
-                    cornerText = item?.ui?.episodeUnplayedCornerText,
-                    cornerTextAlt = item?.ui?.seasonText,
+                    cornerText = cornerText,
                     played = item?.data?.userData?.played ?: false,
                     favorite = item?.favorite ?: false,
                     playPercent =
@@ -693,8 +768,8 @@ fun HomePageCardContent(
                     aspectRatio = ratio,
                     imageType = imageType,
                     imageContentScale = scale,
-                    cornerText = item?.ui?.episodeUnplayedCornerText,
-                    cornerTextAlt = item?.ui?.seasonText,
+                    cornerText = cornerText,
+                    focusedScale = 1f,
                     played = item?.data?.userData?.played ?: false,
                     favorite = item?.favorite ?: false,
                     playPercent =
@@ -711,6 +786,38 @@ fun HomePageCardContent(
         }
     }
 }
+
+internal data class HomeCardLabels(
+    val title: String?,
+    val subtitle: String?,
+    val detail: String?,
+)
+
+internal fun homeCardCornerText(item: BaseItem?): String? =
+    item?.takeUnless { it.type == BaseItemKind.EPISODE }?.ui?.episodeUnplayedCornerText
+
+internal fun homeCardLabels(item: BaseItem): HomeCardLabels =
+    when (item.type) {
+        BaseItemKind.EPISODE, BaseItemKind.SEASON -> {
+            val seriesName = item.data.seriesName?.takeIf { it.isNotBlank() }
+            HomeCardLabels(
+                title = seriesName ?: item.name,
+                subtitle =
+                    (item.data.episodeTitle ?: item.name)
+                        ?.takeIf { seriesName != null && it.isNotBlank() && it != seriesName },
+                detail =
+                    if (item.type == BaseItemKind.EPISODE) {
+                        item.data.seasonEpisode
+                            ?: listOf(item.ui.seasonText, item.data.indexNumber?.let { item.ui.episodeCornerText })
+                                .joinNotBlank(" ")
+                    } else {
+                        null
+                    },
+            )
+        }
+
+        else -> HomeCardLabels(item.title, item.subtitle, null)
+    }
 
 @Composable
 fun HomePageViewMoreCard(
@@ -735,5 +842,7 @@ fun HomePageViewMoreCard(
         aspectRatio = aspectRatio,
         size = DpSize(height = viewOptions.heightDp.dp, width = Dp.Unspecified),
         showTitle = viewOptions.showTitles,
+        focusedScale = 1f,
+        animateTextOnFocus = false,
     )
 }
