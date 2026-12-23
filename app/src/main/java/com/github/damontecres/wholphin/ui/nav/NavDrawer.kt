@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -311,12 +312,13 @@ fun NavDrawer(
 
     val closedDrawerWidth = CollapsedDrawerItemWidth
     val openDrawerWidth = ExpandedDrawerItemWidth
+    val closedContentInset = closedDrawerWidth - 16.dp
     val offset by animateIntOffsetAsState(
         targetValue =
             IntOffset(
                 x =
                     with(density) {
-                        if (drawerState.isOpen) (openDrawerWidth - closedDrawerWidth).roundToPx() else 0
+                        if (drawerState.isOpen) (openDrawerWidth - closedContentInset).roundToPx() else 0
                     },
                 y = 0,
             ),
@@ -332,10 +334,10 @@ fun NavDrawer(
         drawerState = drawerState,
         drawerContent = { drawerValue ->
             val isOpen = drawerValue.isOpen
-            val spacedBy = 4.dp
+            val spacedBy = (-4).dp
             val searchFocusRequester = remember { FocusRequester() }
 
-            ProvideTextStyle(MaterialTheme.typography.labelMedium) {
+            ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(spacedBy),
@@ -555,7 +557,7 @@ fun NavDrawer(
                         .fillMaxSize()
                         .offset {
                             offset
-                        }.padding(start = closedDrawerWidth + 8.dp, end = 16.dp),
+                        }.padding(start = closedContentInset, end = 16.dp),
             )
             if (preferences.appPreferences.interfacePreferences.showClock) {
                 TimeDisplay()
@@ -599,6 +601,8 @@ fun NavigationDrawerScope.ProfileIcon(
         Text(
             modifier = Modifier.enableMarquee(focused),
             text = user.name ?: user.id.toString(),
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Normal,
             maxLines = 1,
         )
     }
@@ -643,6 +647,8 @@ fun NavigationDrawerScope.IconNavItem(
         Text(
             modifier = Modifier.enableMarquee(focused),
             text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Normal,
             maxLines = 1,
         )
     }
@@ -737,6 +743,8 @@ fun NavigationDrawerScope.NavItem(
         Text(
             modifier = Modifier.enableMarquee(focused),
             text = library.name(context),
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Normal,
             maxLines = 1,
         )
     }
@@ -749,13 +757,13 @@ fun navItemColor(
     focused: Boolean,
     drawerOpen: Boolean,
 ): Color {
+    if (focused) return LocalContentColor.current
+
     val theme = LocalTheme.current
     if (theme == AppThemeColors.OLED_BLACK) {
         return when {
-            selected && focused -> Color.Black
             selected && !drawerOpen -> Color.White.copy(alpha = .5f)
             selected && drawerOpen -> Color.White.copy(alpha = .85f)
-            focused -> Color.Black.copy(alpha = .5f)
             drawerOpen -> Color(0xFF707070)
             else -> Color(0xFF505050).copy(alpha = .66f)
         }
@@ -767,29 +775,8 @@ fun navItemColor(
                 else -> .2f
             }
         return when {
-            selected && focused -> {
-                when (theme) {
-                    AppThemeColors.UNRECOGNIZED,
-                    AppThemeColors.PURPLE,
-                    AppThemeColors.BLUE,
-                    AppThemeColors.GREEN,
-                    AppThemeColors.ORANGE,
-                    AppThemeColors.RED,
-                    AppThemeColors.BROWN,
-                    -> MaterialTheme.colorScheme.border
-
-                    AppThemeColors.BOLD_BLUE,
-                    AppThemeColors.OLED_BLACK,
-                    -> MaterialTheme.colorScheme.primary
-                }
-            }
-
             selected -> {
                 MaterialTheme.colorScheme.border
-            }
-
-            focused -> {
-                LocalContentColor.current
             }
 
             else -> {

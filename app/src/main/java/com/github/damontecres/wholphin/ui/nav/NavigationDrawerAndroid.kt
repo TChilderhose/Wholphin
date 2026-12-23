@@ -30,6 +30,7 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -134,7 +135,7 @@ internal class NavigationDrawerScopeImpl(
 ) : NavigationDrawerScope
 
 internal val CollapsedDrawerItemWidth = 64.dp
-internal val ExpandedDrawerItemWidth = 224.dp
+internal val ExpandedDrawerItemWidth = 192.dp
 internal val DrawerIconSize = 24.dp
 internal val DrawerIconPadding = (ListItemDefaults.IconSize - DrawerIconSize) / 2
 internal val DrawerAnimationStiffness = Spring.StiffnessMedium
@@ -164,12 +165,16 @@ internal fun NavigationDrawerScope.NavigationDrawerItem(
                 },
             label = "NavigationDrawerItem width open/closed state of the drawer item",
         )
-    val navDrawerItemHeight =
-        if (supportingContent == null) {
-            NavigationDrawerItemDefaults.ContainerHeightOneLine
-        } else {
-            NavigationDrawerItemDefaults.ContainerHeightTwoLine
-        }
+    val navDrawerItemHeight by
+        animateDpAsState(
+            targetValue =
+                if (hasFocus && supportingContent != null) {
+                    NavigationDrawerItemDefaults.ContainerHeightTwoLine
+                } else {
+                    48.dp
+                },
+            label = "NavigationDrawerItem height open/closed state of the drawer item",
+        )
 
     ListItem(
         selected = selected,
@@ -178,6 +183,7 @@ internal fun NavigationDrawerScope.NavigationDrawerItem(
         leadingContent = {
             Box(
                 Modifier
+                    .offset(x = if (hasFocus) 0.dp else (-12).dp)
                     .padding(horizontal = DrawerIconPadding)
                     .size(DrawerIconSize),
             ) { leadingContent() }
