@@ -2,7 +2,6 @@ package com.github.damontecres.wholphin.ui.cards
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,10 +20,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
@@ -39,6 +41,7 @@ import com.github.damontecres.wholphin.ui.AspectRatios
 import com.github.damontecres.wholphin.ui.LocalImageUrlService
 import com.github.damontecres.wholphin.ui.enableMarquee
 import com.github.damontecres.wholphin.ui.joinNotBlank
+import com.github.damontecres.wholphin.ui.logCoilError
 import com.github.damontecres.wholphin.ui.util.LocalInterfaceCustomization
 import org.jellyfin.sdk.model.api.BaseItemKind
 import org.jellyfin.sdk.model.api.ImageType
@@ -65,6 +68,8 @@ fun BannerCard(
     imageContentScale: ContentScale = ContentScale.FillBounds,
     useSeriesForPrimary: Boolean = true,
     numberOfVersions: Int = 0,
+    focusedScale: Float = 1f,
+    imageUrls: List<String>? = null,
 ) {
     val prefs = LocalInterfaceCustomization.current
     val imageUrlService = LocalImageUrlService.current
@@ -79,22 +84,26 @@ fun BannerCard(
                 null
             }
         }
-    val imageUrl =
-        remember(item, fillHeight, imageType, useSeriesForPrimary) {
+    val resolvedImageUrls =
+        remember(item, fillHeight, imageType, useSeriesForPrimary, imageUrls) {
+            if (imageUrls != null) return@remember imageUrls
             if (item != null) {
-                item.imageUrlOverride
-                    ?: imageUrlService.getItemImageUrl(
-                        item,
-                        imageType,
-                        fillWidth = null,
-                        fillHeight = fillHeight,
-                        useSeriesForPrimary = useSeriesForPrimary,
-                    )
+                listOfNotNull(
+                    item.imageUrlOverride
+                        ?: imageUrlService.getItemImageUrl(
+                            item,
+                            imageType,
+                            fillWidth = null,
+                            fillHeight = fillHeight,
+                            useSeriesForPrimary = useSeriesForPrimary,
+                        ),
+                )
             } else {
-                null
+                emptyList()
             }
         }
-    var imageError by remember(imageUrl) { mutableStateOf(false) }
+    var imageIndex by remember(resolvedImageUrls) { mutableStateOf(0) }
+    val imageUrl = resolvedImageUrls.getOrNull(imageIndex)
 
     // Stabilize callbacks to prevent AsyncImage from recomposing
     val currentOnClick by rememberUpdatedState(onClick)
@@ -107,6 +116,7 @@ fun BannerCard(
         onClick = { currentOnClick() },
         onLongClick = { currentOnLongClick() },
         interactionSource = interactionSource,
+        scale = CardDefaults.scale(focusedScale = focusedScale),
         colors =
             CardDefaults.colors(
 //                containerColor = Color.Transparent,
@@ -118,12 +128,15 @@ fun BannerCard(
                     .fillMaxSize(),
 //                    .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
-            if (!imageError && imageUrl != null) {
+            if (imageUrl != null) {
                 AsyncImage(
                     model = imageUrl,
                     contentDescription = null,
                     contentScale = imageContentScale,
-                    onError = remember { { imageError = true } },
+                    onError = {
+                        logCoilError(imageUrl, it.result)
+                        if (resolvedImageUrls.getOrNull(imageIndex) == imageUrl) imageIndex++
+                    },
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
@@ -148,7 +161,7 @@ fun BannerCard(
                             .padding(4.dp),
                 ) {
                     if (played && (playPercent <= 0 || playPercent >= 100) && prefs.watchedIndicator.contains(cardImageType)) {
-                        WatchedIcon(Modifier.size(24.dp))
+                        WatchedIcon()
                     }
                     val text =
                         if (item?.type == BaseItemKind.EPISODE) {
@@ -248,8 +261,15 @@ fun BannerCardWithTitle(
     imageContentScale: ContentScale = ContentScale.FillBounds,
     useSeriesForPrimary: Boolean = item?.useSeriesForPrimary ?: true,
     numberOfVersions: Int = 0,
+    detail: String? = null,
+    textAlign: TextAlign = TextAlign.Center,
+    titleStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    subtitleStyle: TextStyle = MaterialTheme.typography.bodyMedium,
+    secondaryTextColor: Color = Color.Unspecified,
+    hideEmptySubtitle: Boolean = false,
+    focusedScale: Float = 1f,
+    animateTextOnFocus: Boolean = true,
 ) {
-    val focused by interactionSource.collectIsFocusedAsState()
     val focusedAfterDelay by rememberFocusedAfterDelay(interactionSource)
     val aspectRationToUse = aspectRatio.coerceAtLeast(AspectRatios.MIN)
     val width = cardHeight * aspectRationToUse
@@ -258,7 +278,7 @@ fun BannerCardWithTitle(
         modifier = modifier.width(width),
     ) {
         BannerCard(
-            name = null,
+            name = title,
             item = item,
             onClick = onClick,
             onLongClick = onLongClick,
@@ -275,32 +295,53 @@ fun BannerCardWithTitle(
             imageContentScale = imageContentScale,
             useSeriesForPrimary = useSeriesForPrimary,
             numberOfVersions = numberOfVersions,
+            focusedScale = focusedScale,
         )
-        SlidingCardText(focused) {
+        SlidingCardText {
             Text(
                 text = title ?: "",
-                style = MaterialTheme.typography.bodyLarge,
+                style = titleStyle,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
-                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = textAlign,
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 4.dp)
-                        .enableMarquee(focusedAfterDelay),
+                        .then(if (focusedAfterDelay && animateTextOnFocus) Modifier.enableMarquee(true) else Modifier),
             )
-            Text(
-                text = subtitle ?: "",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Normal,
-                maxLines = 1,
-                textAlign = TextAlign.Center,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 4.dp)
-                        .enableMarquee(focusedAfterDelay),
-            )
+            if (!hideEmptySubtitle || !subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle ?: "",
+                    style = subtitleStyle,
+                    color = secondaryTextColor,
+                    fontWeight = FontWeight.Normal,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = textAlign,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp)
+                            .then(if (focusedAfterDelay && animateTextOnFocus) Modifier.enableMarquee(true) else Modifier),
+                )
+            }
+            if (!detail.isNullOrBlank()) {
+                Text(
+                    text = detail,
+                    style = subtitleStyle,
+                    color = secondaryTextColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = textAlign,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp)
+                            .then(if (focusedAfterDelay && animateTextOnFocus) Modifier.enableMarquee(true) else Modifier),
+                )
+            }
         }
     }
 }

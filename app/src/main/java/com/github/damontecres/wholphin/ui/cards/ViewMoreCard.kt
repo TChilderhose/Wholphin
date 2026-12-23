@@ -1,6 +1,5 @@
 package com.github.damontecres.wholphin.ui.cards
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -51,6 +50,8 @@ fun ViewMoreCard(
     aspectRatio: AspectRatio = AspectRatio.TALL,
     size: DpSize = DpSize(width = Cards.height2x3 * aspectRatio.ratio, height = Cards.height2x3),
     showTitle: Boolean = true,
+    focusedScale: Float = 1f,
+    animateTextOnFocus: Boolean = true,
 ) {
     val focused by interactionSource.collectIsFocusedAsState()
     var focusedAfterDelay by remember { mutableStateOf(false) }
@@ -88,6 +89,7 @@ fun ViewMoreCard(
             onClick = onClick,
             onLongClick = onLongClick,
             interactionSource = interactionSource,
+            scale = CardDefaults.scale(focusedScale = focusedScale),
             colors =
                 CardDefaults.colors(
                     containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(1.dp),
@@ -106,7 +108,7 @@ fun ViewMoreCard(
             }
         }
         if (showTitle) {
-            SlidingCardText(focused) {
+            SlidingCardText {
                 Text(
                     text = stringResource(R.string.view_more),
                     maxLines = 1,
@@ -118,7 +120,7 @@ fun ViewMoreCard(
                         Modifier
                             .width(width)
                             .padding(horizontal = 4.dp)
-                            .enableMarquee(focusedAfterDelay),
+                            .enableMarquee(focusedAfterDelay && animateTextOnFocus),
                 )
             }
         }

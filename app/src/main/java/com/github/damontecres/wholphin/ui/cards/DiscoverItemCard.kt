@@ -79,6 +79,7 @@ fun DiscoverItemCard(
         modifier = modifier.size(width, Dp.Unspecified),
     ) {
         Card(
+            scale = CardDefaults.scale(focusedScale = 1f),
             modifier =
                 Modifier
                     .size(width, Dp.Unspecified)
@@ -177,7 +178,7 @@ fun DiscoverItemCard(
                 }
             }
         }
-        SlidingCardText(focused) {
+        SlidingCardText {
             Text(
                 text = item?.title ?: "",
                 maxLines = 1,

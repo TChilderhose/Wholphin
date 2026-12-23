@@ -100,6 +100,7 @@ fun PersonCard(
         modifier = modifier,
     ) {
         Card(
+            scale = CardDefaults.scale(focusedScale = 1f),
             modifier = Modifier,
             onClick = onClick,
             onLongClick = onLongClick,
@@ -163,7 +164,7 @@ fun PersonCard(
                         .clip(CircleShape),
             )
         }
-        SlidingCardText(focused) {
+        SlidingCardText {
             Text(
                 text = name ?: "",
                 maxLines = 1,
