@@ -12,6 +12,10 @@ import org.jellyfin.sdk.model.api.ImageType
 import javax.inject.Inject
 import javax.inject.Singleton
 
+fun hasEpisodePreviewImage(episode: BaseItem): Boolean =
+    !episode.data.imageTags?.get(ImageType.PRIMARY).isNullOrBlank() &&
+        (episode.aspectRatio?.let { it >= 1f } ?: true)
+
 /**
  * Provides image URLs for items with several convenience methods
  *
@@ -23,6 +27,20 @@ class ImageUrlService
     constructor(
         private val api: ApiClient,
     ) {
+        fun getEpisodePreviewImageUrls(
+            episode: BaseItem,
+            series: BaseItem,
+            fillHeight: Int? = null,
+        ): List<String> =
+            listOfNotNull(
+                if (hasEpisodePreviewImage(episode)) {
+                    getItemImageUrl(episode, ImageType.PRIMARY, fillHeight = fillHeight, useSeriesForPrimary = false)
+                } else {
+                    null
+                },
+                getItemImageUrl(series, ImageType.BACKDROP, fillHeight = fillHeight),
+            )
+
         fun getItemImageUrl(
             itemId: UUID,
             itemType: BaseItemKind,

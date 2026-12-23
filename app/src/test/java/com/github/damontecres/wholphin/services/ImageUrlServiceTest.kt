@@ -131,6 +131,36 @@ class ImageUrlServiceTest {
     }
 
     @Test
+    fun `Episode preview prefers its landscape image then series backdrop`() {
+        val item = BaseItem(episode(imageTags = mapOf(ImageType.PRIMARY to "primary")))
+        val series = BaseItem(movie(backdropImageTags = listOf("backdrop")).copy(id = seriesId, type = BaseItemKind.SERIES))
+        val urls = imageUrlService.getEpisodePreviewImageUrls(item, series)
+
+        Assert.assertEquals(2, urls.size)
+        assertImage(urls[0], itemId, ImageType.PRIMARY, "primary")
+        assertImage(urls[1], seriesId, ImageType.BACKDROP, "backdrop")
+    }
+
+    @Test
+    fun `Missing or portrait episode image falls back to series backdrop`() {
+        val series = BaseItem(movie(backdropImageTags = listOf("backdrop")).copy(id = seriesId, type = BaseItemKind.SERIES))
+        val missing = BaseItem(episode())
+        val portrait = BaseItem(episode(imageTags = mapOf(ImageType.PRIMARY to "poster")).copy(primaryImageAspectRatio = 0.67))
+
+        for (item in listOf(missing, portrait)) {
+            val urls = imageUrlService.getEpisodePreviewImageUrls(item, series)
+            Assert.assertEquals(1, urls.size)
+            assertImage(urls.single(), seriesId, ImageType.BACKDROP, "backdrop")
+        }
+    }
+
+    @Test
+    fun `Episode preview has no image when episode image and series backdrop are missing`() {
+        val series = BaseItem(movie().copy(id = seriesId, type = BaseItemKind.SERIES))
+        Assert.assertTrue(imageUrlService.getEpisodePreviewImageUrls(BaseItem(episode()), series).isEmpty())
+    }
+
+    @Test
     fun `Season without primary uses series tag`() {
         val item = BaseItem(episode().copy(id = seasonId, type = BaseItemKind.SEASON, seasonId = null))
         assertImage(imageUrlService.getItemImageUrl(item, ImageType.PRIMARY), seriesId, ImageType.PRIMARY, "seriesPrimary")
