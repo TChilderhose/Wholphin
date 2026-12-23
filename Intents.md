@@ -33,7 +33,7 @@ Full format
 ```bash
 adb shell am start \
   -a android.intent.action.SEARCH \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es query "Avengers"
 ```
 
@@ -47,7 +47,7 @@ Multi-word query:
 # Whole shell command is wrapped in double quotes
 adb shell "am start \
   -a android.intent.action.SEARCH \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es query 'Avengers Endgame'"
 
 adb shell am start -d 'wholphin://search?query=Avengers+Endgame'
@@ -72,7 +72,7 @@ Full format
 ```bash
 adb shell am start \
   -a android.intent.action.VIEW \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es itemId "5cf8f8e7-2a5f-4aa9-8c12-ddf63d42ee6d"
 ```
 
@@ -98,7 +98,7 @@ Full format
 ```bash
 adb shell am start \
   -a com.github.damontecres.wholphin.PLAYBACK \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es itemId "5cf8f8e7-2a5f-4aa9-8c12-ddf63d42ee6d"
 ```
 
@@ -111,7 +111,7 @@ Start at 4m30s:
 ```bash
 adb shell am start \
   -a com.github.damontecres.wholphin.PLAYBACK \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es itemId "5cf8f8e7-2a5f-4aa9-8c12-ddf63d42ee6d" \
   --el position 270000
 
@@ -122,7 +122,7 @@ Shuffle a series (`itemId` is the Series ID):
 ```bash
 adb shell am start \
   -a com.github.damontecres.wholphin.PLAYBACK \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es itemId "5cf8f8e7-2a5f-4aa9-8c12-ddf63d42ee6d" \
   --ez shuffle true
 
@@ -138,7 +138,7 @@ Full format
 # Switch user, go to item
 adb shell am start \
   -a android.intent.action.VIEW \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es itemId "5cf8f8e7-2a5f-4aa9-8c12-ddf63d42ee6d" \
   --es serverId "341880f9-ca88-4038-8718-f6b2407950b1" \
   --es userId "5c8575e0-468d-44fb-8c70-00aa79160587"
@@ -146,7 +146,7 @@ adb shell am start \
 # Switch user, go to home screen
 adb shell am start \
   -a android.intent.action.VIEW \
-  -n 'com.github.damontecres.wholphin/.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin/com.github.damontecres.wholphin.MainActivity' \
   --es serverId "341880f9-ca88-4038-8718-f6b2407950b1" \
   --es userId "5c8575e0-468d-44fb-8c70-00aa79160587"
 ```
@@ -163,6 +163,6 @@ Debug builds have a different package, so you must specify the component by its 
 ```bash
 adb shell am start \
   -a android.intent.action.VIEW \
-  -n 'com.github.damontecres.wholphin.debug/com.github.damontecres.wholphin.MainActivity' \
+  -n 'com.github.tchilderhose.wholphin.debug/com.github.damontecres.wholphin.MainActivity' \
   --es itemId "5cf8f8e7-2a5f-4aa9-8c12-ddf63d42ee6d"
 ```

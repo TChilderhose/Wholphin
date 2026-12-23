@@ -24,6 +24,12 @@ We follow GitHub's fork & pull request model for contributions.
 
 After forking and cloning your fork, you can import the project into Android Studio.
 
+This fork uses the application ID `com.github.tchilderhose.wholphin` (`.debug` is
+appended for debug builds), so it installs separately from upstream Wholphin.
+Its settings and sign-in are separate as well. The Kotlin namespace remains
+`com.github.damontecres.wholphin`. Upstream in-app updates are disabled because
+upstream APKs have a different application ID.
+
 ### Development environment
 
 It is recommended to use a recent version of [Android Studio](https://developer.android.com/studio). Make sure the [version is compatible](https://developer.android.com/build/releases/gradle-plugin#android_gradle_plugin_and_android_studio_compatibility) with Wholphin's AGP version.
