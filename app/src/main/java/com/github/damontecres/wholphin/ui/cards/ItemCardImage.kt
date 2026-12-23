@@ -250,7 +250,7 @@ fun ItemCardImageOverlay(
                 (watchedPercent == null || watchedPercent <= 0.0 || watchedPercent >= 100.0) &&
                 ic.watchedIndicator.contains(type)
             ) {
-                WatchedIcon(Modifier.size(24.dp))
+                WatchedIcon()
             }
             if (unwatchedCount > 0 && ic.unwatchedCount) {
                 Box(

@@ -298,7 +298,7 @@ fun ExpandableFilterButton(
                 text = stringResource(R.string.fa_filter),
                 style = MaterialTheme.typography.titleSmall,
                 color = iconColor,
-                fontSize = 16.sp,
+                fontSize = 13.sp,
                 fontFamily = FontAwesome,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.Center),

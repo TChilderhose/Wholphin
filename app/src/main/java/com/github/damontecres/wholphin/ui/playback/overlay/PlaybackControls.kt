@@ -61,6 +61,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -85,14 +86,14 @@ import com.github.damontecres.wholphin.ui.theme.LocalTheme
 import com.github.damontecres.wholphin.ui.theme.WholphinTheme
 import com.github.damontecres.wholphin.ui.tryRequestFocus
 import com.github.damontecres.wholphin.util.ExceptionHandler
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.jellyfin.sdk.model.api.MediaSegmentDto
 import org.jellyfin.sdk.model.api.PlayMethod
 import org.jellyfin.sdk.model.extensions.ticks
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Possible actions the user can take during playback
@@ -491,7 +492,7 @@ fun PlaybackButton(
         interactionSource = interactionSource,
         modifier =
             modifier
-                .size(36.dp, 36.dp)
+                .size(32.dp, 32.dp)
                 .onFocusChanged { onControllerInteraction.invoke() },
     ) {
         Icon(
@@ -532,12 +533,12 @@ fun PlaybackFaButton(
         interactionSource = interactionSource,
         modifier =
             modifier
-                .size(36.dp, 36.dp)
+                .size(32.dp, 32.dp)
                 .onFocusChanged { onControllerInteraction.invoke() },
     ) {
         Text(
             text = stringResource(iconRes),
-            fontSize = 18.sp,
+            fontSize = 16.sp,
             fontFamily = FontAwesome,
             textAlign = TextAlign.Center,
             color =
@@ -618,6 +619,7 @@ fun <T> BottomDialog(
                 itemsIndexed(choices) { index, choice ->
                     val interactionSource = remember { MutableInteractionSource() }
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         selected = choice == currentChoice,
                         enabled = choice.enabled,
                         onClick = {

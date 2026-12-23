@@ -49,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
@@ -63,11 +64,11 @@ import com.github.damontecres.wholphin.ui.ifElse
 import com.github.damontecres.wholphin.ui.theme.PreviewInteractionSource
 import com.github.damontecres.wholphin.ui.theme.WholphinTheme
 import com.github.damontecres.wholphin.ui.tryRequestFocus
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import org.jellyfin.sdk.model.api.ItemSortBy
 import org.jellyfin.sdk.model.api.SortOrder
 import org.jellyfin.sdk.model.serializer.toUUIDOrNull
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Standard row of [ExpandablePlayButton] including Play (or Resume & Restart), Mark played, & More
@@ -104,8 +105,8 @@ fun ExpandablePlayButtons(
     var chooseVersion by remember { mutableStateOf<DialogParams?>(null) }
 
     LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(start = HeaderUtils.startPadding, top = 4.dp, end = 4.dp, bottom = 4.dp),
         modifier =
             modifier
                 .focusGroup()
@@ -226,7 +227,7 @@ fun ExpandablePlayButtons(
     }
 }
 
-val MinButtonSize = 40.dp
+val MinButtonSize = 32.dp
 
 /**
  * An icon button typically used in a row for playing media
@@ -252,7 +253,7 @@ fun ExpandablePlayButton(
             contentDescription = null,
             modifier =
                 Modifier
-                    .size(28.dp)
+                    .size(22.dp)
                     .ifElse(mirrorIcon, Modifier.graphicsLayer { scaleX = -1f }),
         )
     },
@@ -281,7 +282,7 @@ fun ExpandablePlayButton(
             contentDescription = null,
             modifier =
                 Modifier
-                    .size(28.dp)
+                    .size(22.dp)
                     .ifElse(mirrorIcon, Modifier.graphicsLayer { scaleX = -1f }),
         )
     },
@@ -305,6 +306,7 @@ fun ExpandablePlayButton(
     Button(
         onClick = { onClick.invoke(resume) },
         enabled = enabled,
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         modifier =
             modifier.requiredSizeIn(
                 minWidth = MinButtonSize,
@@ -319,7 +321,7 @@ fun ExpandablePlayButton(
             modifier =
                 Modifier
                     .padding(start = 2.dp)
-                    .height(MinButtonSize),
+                    .height(24.dp),
         ) {
             icon.invoke(this)
         }
@@ -351,6 +353,7 @@ fun ExpandableFaButton(
     Button(
         onClick = onClick,
         enabled = enabled,
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         modifier =
             modifier.requiredSizeIn(
                 minWidth = MinButtonSize,
@@ -363,13 +366,13 @@ fun ExpandableFaButton(
         Box(
             modifier =
                 Modifier
-                    .size(32.dp),
+                    .size(24.dp),
         ) {
             Text(
                 text = stringResource(iconStringRes),
                 style = MaterialTheme.typography.titleSmall,
                 color = iconColor,
-                fontSize = 16.sp,
+                fontSize = 13.sp,
                 fontFamily = FontAwesome,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.Center),
@@ -456,7 +459,7 @@ fun DeleteButton(
                 modifier =
                     Modifier
                         .padding(start = 2.dp)
-                        .size(24.dp),
+                        .size(20.dp),
             )
         },
         onClick = { showDeleteDialog = true },

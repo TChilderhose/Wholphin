@@ -21,6 +21,7 @@ import com.github.damontecres.wholphin.R
 import com.github.damontecres.wholphin.ui.components.DeleteButton
 import com.github.damontecres.wholphin.ui.components.ExpandableFaButton
 import com.github.damontecres.wholphin.ui.components.ExpandablePlayButton
+import com.github.damontecres.wholphin.ui.components.HeaderUtils
 import kotlin.time.Duration
 
 @Composable
@@ -35,8 +36,8 @@ fun MusicExpandableButtons(
 ) {
     val firstFocus = remember { FocusRequester() }
     LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(start = HeaderUtils.startPadding, top = 4.dp, end = 4.dp, bottom = 4.dp),
         modifier =
             modifier
                 .focusGroup()

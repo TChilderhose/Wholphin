@@ -46,7 +46,7 @@ fun Button(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
-    scale: ClickableSurfaceScale = ClickableSurfaceDefaults.scale(),
+    scale: ClickableSurfaceScale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
     glow: ClickableSurfaceGlow = ClickableSurfaceDefaults.glow(),
     shape: ClickableSurfaceShape =
         ClickableSurfaceDefaults.shape(
@@ -81,7 +81,7 @@ fun Button(
                 ),
         ),
     contentPadding: PaddingValues = DefaultButtonPadding,
-    contentHeight: Dp = MinButtonSize,
+    contentHeight: Dp = 24.dp,
     interactionSource: MutableInteractionSource? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -126,7 +126,7 @@ fun TextButton(
             end = 8.dp,
             bottom = 4.dp,
         ),
-    contentHeight: Dp = 32.dp,
+    contentHeight: Dp = 24.dp,
     interactionSource: MutableInteractionSource? = null,
     content: @Composable RowScope.() -> Unit,
 ) = Button(
@@ -154,7 +154,7 @@ fun TextButton(
             end = 8.dp,
             bottom = 4.dp,
         ),
-    contentHeight: Dp = 32.dp,
+    contentHeight: Dp = 24.dp,
     interactionSource: MutableInteractionSource? = null,
 ) = Button(
     onClick = onClick,

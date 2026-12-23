@@ -22,7 +22,7 @@ import com.github.damontecres.wholphin.ui.theme.WholphinTheme
 @Composable
 fun WatchedIcon(
     modifier: Modifier = Modifier,
-    padding: Dp = 2.dp,
+    padding: Dp = 1.6.dp,
 ) {
     Icon(
         imageVector = Icons.Default.Check,
@@ -30,6 +30,7 @@ fun WatchedIcon(
         tint = WatchedIconColor(),
         modifier =
             modifier
+                .size(19.2.dp)
                 .background(WatchedIconBackground(), shape = CircleShape)
                 .border(.5.dp, Color.Black, CircleShape)
                 .padding(padding),

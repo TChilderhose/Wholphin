@@ -170,12 +170,12 @@ fun ShuffleButton(
         interactionSource = interactionSource,
         modifier =
             modifier
-                .size(36.dp, 36.dp)
+                .size(32.dp, 32.dp)
                 .onFocusChanged { onControllerInteraction.invoke() },
     ) {
         Text(
             text = stringResource(R.string.fa_shuffle),
-            fontSize = 18.sp,
+            fontSize = 16.sp,
             fontFamily = FontAwesome,
             textAlign = TextAlign.Center,
             color =
@@ -217,7 +217,7 @@ fun RepeatButton(
         interactionSource = interactionSource,
         modifier =
             modifier
-                .size(36.dp, 36.dp)
+                .size(32.dp, 32.dp)
                 .onFocusChanged { onControllerInteraction.invoke() },
     ) {
         Box(
@@ -227,7 +227,7 @@ fun RepeatButton(
         ) {
             Text(
                 text = stringResource(R.string.fa_repeat),
-                fontSize = 18.sp,
+                fontSize = 16.sp,
                 fontFamily = FontAwesome,
                 textAlign = TextAlign.Center,
                 color =
