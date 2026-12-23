@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 
 @Composable
 fun ClickPreference(
@@ -16,6 +17,7 @@ fun ClickPreference(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     ListItem(
+        scale = ListItemDefaults.scale(focusedScale = 1f),
         selected = false,
         onClick = onClick,
         onLongClick = onLongClick,

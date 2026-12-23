@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.tv.material3.surfaceColorAtElevation
@@ -91,9 +92,9 @@ import com.github.damontecres.wholphin.util.ExceptionHandler
 import com.github.damontecres.wholphin.util.LoadingState
 import com.github.damontecres.wholphin.util.profile.AvcLevel
 import com.github.damontecres.wholphin.util.profile.HevcLevel
+import java.util.Locale
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import java.util.Locale
 
 @Composable
 fun PreferencesContent(
@@ -244,6 +245,7 @@ fun PreferencesContent(
                 serverVersionMessage?.let { message ->
                     item {
                         ListItem(
+                            scale = ListItemDefaults.scale(focusedScale = 1f),
                             selected = false,
                             enabled = true,
                             onClick = {},

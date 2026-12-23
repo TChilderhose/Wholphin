@@ -1,6 +1,5 @@
 package com.github.damontecres.wholphin.ui.cards
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +17,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -112,9 +110,6 @@ fun rememberImageUrl(
     }
 }
 
-private val spaceBetweenFocused = 4.dp
-private val spaceBetweenUnfocused = 12.dp
-
 /**
  * A Card for a TV Show Season, but can generically show most items
  */
@@ -139,14 +134,6 @@ fun SeasonCard(
     showImageOverlay: Boolean = false,
     aspectRatio: Float = AspectRatios.TALL,
 ) {
-    val focused by interactionSource.collectIsFocusedAsState()
-    // Do not use `by` here, this way we are Defer reads and recompositions to only when modifier calculates
-    val spaceBetween =
-        animateDpAsState(
-            if (focused) spaceBetweenFocused else spaceBetweenUnfocused,
-            label = "spaceBetween",
-        )
-
     val focusedAfterDelay by rememberFocusedAfterDelay(interactionSource)
     val aspectRationToUse = aspectRatio.coerceAtLeast(AspectRatios.MIN)
     val width = imageHeight * aspectRationToUse
@@ -157,6 +144,7 @@ fun SeasonCard(
         modifier = modifier.size(width, height),
     ) {
         Card(
+            scale = CardDefaults.scale(focusedScale = 1f),
             modifier =
                 Modifier
                     .size(imageWidth, imageHeight)
@@ -195,14 +183,8 @@ fun SeasonCard(
             verticalArrangement = Arrangement.spacedBy(0.dp),
             modifier =
                 Modifier
-                    .layout { measurable, constraints ->
-                        val topPaddingPx = (spaceBetweenUnfocused - spaceBetween.value).roundToPx()
-                        val bottomPaddingPx = spaceBetween.value.roundToPx()
-                        val placeable = measurable.measure(constraints)
-                        layout(placeable.width, placeable.height + bottomPaddingPx + topPaddingPx) {
-                            placeable.placeRelative(0, topPaddingPx)
-                        }
-                    }.fillMaxWidth(),
+                    .padding(bottom = 12.dp)
+                    .fillMaxWidth(),
         ) {
             Text(
                 text = title ?: "",

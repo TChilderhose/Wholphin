@@ -29,8 +29,8 @@ import com.github.damontecres.wholphin.ui.components.ExpandablePlayButton
 import com.github.damontecres.wholphin.ui.theme.WholphinTheme
 import com.github.damontecres.wholphin.ui.tryRequestFocus
 import com.github.damontecres.wholphin.util.ExceptionHandler
-import kotlinx.coroutines.launch
 import kotlin.time.Duration
+import kotlinx.coroutines.launch
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -98,6 +98,7 @@ fun ImageControlsOverlay(
         if (isImageClip) {
             item {
                 Button(
+                    scale = ButtonDefaults.scale(focusedScale = 1f),
                     onClick = playPauseOnClick,
                     modifier =
                         Modifier

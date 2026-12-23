@@ -35,8 +35,8 @@ import com.github.damontecres.wholphin.data.model.JellyfinServer
 import com.github.damontecres.wholphin.ui.AppColors
 import com.github.damontecres.wholphin.ui.Cards
 import com.github.damontecres.wholphin.ui.components.CircularProgress
-import org.jellyfin.sdk.model.api.PublicSystemInfo
 import java.util.UUID
+import org.jellyfin.sdk.model.api.PublicSystemInfo
 
 sealed interface ServerConnectionStatus {
     data class Success(
@@ -161,7 +161,7 @@ fun ServerIconCard(
                             shape = CircleShape,
                         ),
                 ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.2f),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -285,7 +285,7 @@ fun AddServerCard(
                             shape = CircleShape,
                         ),
                 ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.2f),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),

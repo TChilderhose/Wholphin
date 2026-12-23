@@ -46,16 +46,16 @@ import com.github.damontecres.wholphin.util.DataLoadingState
 import com.github.damontecres.wholphin.util.ExceptionHandler
 import com.github.damontecres.wholphin.util.LoadingState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.liveTvApi
 import timber.log.Timber
-import java.time.LocalDate
-import java.time.OffsetDateTime
-import java.time.ZoneId
-import javax.inject.Inject
 
 @HiltViewModel
 class DvrScheduleViewModel
@@ -306,6 +306,7 @@ fun Recording(
 ) {
     val context = LocalContext.current
     ListItem(
+        scale = ListItemDefaults.scale(focusedScale = 1f),
         selected = false,
         onClick = onClick,
         modifier = modifier,

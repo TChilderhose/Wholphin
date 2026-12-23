@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.NavigationDrawerScope
@@ -298,6 +299,7 @@ private fun ThemeExample(theme: AppThemeColors) {
                         modifier = Modifier.background(MaterialTheme.colorScheme.surface),
                     ) {
                         ListItem(
+                            scale = ListItemDefaults.scale(focusedScale = 1f),
                             selected = false,
                             enabled = true,
                             headlineContent = { Text("Headline content") },
@@ -305,6 +307,7 @@ private fun ThemeExample(theme: AppThemeColors) {
                             onClick = {},
                         )
                         ListItem(
+                            scale = ListItemDefaults.scale(focusedScale = 1f),
                             selected = true,
                             enabled = true,
                             headlineContent = { Text("Headline content") },

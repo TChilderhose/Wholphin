@@ -29,8 +29,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Switch
@@ -170,6 +172,7 @@ fun RequestSeasons(
                         )
                     }
                     Button(
+                        scale = ButtonDefaults.scale(focusedScale = 1f),
                         onClick = ::submit,
                         enabled = selectedSeasons.isNotEmpty(),
                     ) {
@@ -251,6 +254,7 @@ fun RequestSeasons(
                                 .padding(vertical = 8.dp),
                     ) {
                         Button(
+                            scale = ButtonDefaults.scale(focusedScale = 1f),
                             onClick = ::submit,
                             enabled = selectedSeasons.isNotEmpty(),
                         ) {
@@ -273,6 +277,7 @@ fun SeasonListItem(
     modifier: Modifier = Modifier,
 ) {
     ListItem(
+        scale = ListItemDefaults.scale(focusedScale = 1f),
         enabled = season.editable,
         selected = false,
         headlineContent = {
@@ -340,6 +345,7 @@ private fun ClickSurface(
     content: @Composable BoxScope.() -> Unit,
 ) {
     Surface(
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         colors =
             ClickableSurfaceDefaults.colors(
                 containerColor = Color.Transparent,

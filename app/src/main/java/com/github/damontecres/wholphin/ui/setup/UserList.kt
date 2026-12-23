@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -129,6 +130,7 @@ fun UserList(
                     .padding(vertical = 8.dp),
         ) {
             Button(
+                scale = ButtonDefaults.scale(focusedScale = 1f),
                 onClick = { onSwitchServer.invoke() },
                 modifier = Modifier.width(200.dp), // Fixed width for consistency
             ) {
@@ -241,7 +243,7 @@ private fun UserIconCard(
                             shape = CircleShape,
                         ),
                 ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.2f),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -399,7 +401,7 @@ private fun AddUserCard(
                             shape = CircleShape,
                         ),
                 ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.2f),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),

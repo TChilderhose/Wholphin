@@ -21,7 +21,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
@@ -199,6 +201,7 @@ private fun RequestMovieWithOptions(
                         )
                     }
                     Button(
+                        scale = ButtonDefaults.scale(focusedScale = 1f),
                         onClick = {
                             onSubmit.invoke(MovieRequest(data, movie.id, is4k, profile?.id, folder?.path))
                         },
@@ -249,6 +252,7 @@ fun ChooseProfile(
     val qualityProfileStr = stringResource(R.string.quality_profile)
     var showProfileDialog by remember { mutableStateOf(false) }
     ListItem(
+        scale = ListItemDefaults.scale(focusedScale = 1f),
         selected = false,
         headlineContent = {
             Text(qualityProfileStr)
@@ -309,6 +313,7 @@ fun ChooseFolder(
     val rootFolderStr = stringResource(R.string.root_folder)
     var showFolderDialog by remember { mutableStateOf(false) }
     ListItem(
+        scale = ListItemDefaults.scale(focusedScale = 1f),
         selected = false,
         headlineContent = {
             Text(rootFolderStr)

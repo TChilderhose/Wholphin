@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
@@ -371,6 +372,7 @@ private fun AddServerDialog(
                             LaunchedEffect(Unit) { if (index == 0) focusRequester.tryRequestFocus() }
 
                             ListItem(
+                                scale = ListItemDefaults.scale(focusedScale = 1f),
                                 enabled = true,
                                 selected = false,
                                 headlineContent = {

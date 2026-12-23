@@ -74,10 +74,10 @@ import com.github.damontecres.wholphin.ui.playback.isPlayKeyUp
 import com.github.damontecres.wholphin.ui.tryRequestFocus
 import com.github.damontecres.wholphin.util.ExceptionHandler
 import com.github.damontecres.wholphin.util.WholphinDispatchers
+import kotlin.math.ceil
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import kotlin.math.ceil
 
 private const val DEBUG = false
 
@@ -495,6 +495,7 @@ fun JumpButton(
     modifier: Modifier = Modifier,
 ) {
     Button(
+        scale = ButtonDefaults.scale(focusedScale = 1f),
         modifier = modifier.width(40.dp),
         contentPadding = PaddingValues(4.dp),
         onClick = {
@@ -575,6 +576,7 @@ fun AlphabetButtons(
                         .alpha(itemAlpha),
             ) {
                 Button(
+                    scale = ButtonDefaults.scale(focusedScale = 1f),
                     modifier =
                         Modifier
                             .size(letterButtonSize)

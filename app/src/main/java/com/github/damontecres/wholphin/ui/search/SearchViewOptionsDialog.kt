@@ -18,6 +18,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Switch
 import androidx.tv.material3.Text
@@ -58,6 +59,7 @@ fun SearchViewOptionsDialog(
                 )
 
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     headlineContent = {
                         Text(stringResource(R.string.combined_search_results))
@@ -83,6 +85,7 @@ fun SearchViewOptionsDialog(
                 )
 
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     headlineContent = {
                         Text(stringResource(R.string.show_voice_search_button))
@@ -108,6 +111,7 @@ fun SearchViewOptionsDialog(
                 )
 
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     headlineContent = {
                         Text(stringResource(R.string.include_types))

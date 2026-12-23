@@ -24,6 +24,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
@@ -136,6 +137,7 @@ fun ByParentFilterDialogContent(
                 val interactionSource = remember { MutableInteractionSource() }
                 val focused by interactionSource.collectIsFocusedAsState()
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     onClick = {
                         onFilterChange.invoke(current.delete(filterOptions))
@@ -162,6 +164,7 @@ fun ByParentFilterDialogContent(
         items(filterOptions) { filterOption ->
             val currentValue = filterOption.get(current)
             ListItem(
+                scale = ListItemDefaults.scale(focusedScale = 1f),
                 selected = false,
                 onClick = {
                     viewModel.fetchPossibleFilterValues(filterOption)
@@ -207,6 +210,7 @@ fun ByParentFilterDialogContent(
                                 val interactionSource = remember { MutableInteractionSource() }
                                 val focused by interactionSource.collectIsFocusedAsState()
                                 ListItem(
+                                    scale = ListItemDefaults.scale(focusedScale = 1f),
                                     selected = false,
                                     onClick = {
                                         onFilterChange.invoke(filterOption.set(null, current))
@@ -238,6 +242,7 @@ fun ByParentFilterDialogContent(
                             val interactionSource = remember { MutableInteractionSource() }
                             val focused by interactionSource.collectIsFocusedAsState()
                             ListItem(
+                                scale = ListItemDefaults.scale(focusedScale = 1f),
                                 selected = false,
                                 onClick = {
                                     val newFilter =

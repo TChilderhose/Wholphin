@@ -14,6 +14,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
 import com.github.damontecres.wholphin.ui.ifElse
@@ -39,6 +40,7 @@ fun HomeLibraryRowTypeList(
         ) {
             itemsIndexed(items) { index, rowType ->
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     selected = false,
                     headlineContent = {
                         Text(

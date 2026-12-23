@@ -26,6 +26,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
@@ -168,6 +169,7 @@ fun ImageFilterSliders(
                 ) {
                     if (showSaveButton) {
                         Button(
+                            scale = ButtonDefaults.scale(focusedScale = 1f),
                             onClick = onClickSave,
                         ) {
                             Text(text = stringResource(R.string.save))
@@ -175,12 +177,14 @@ fun ImageFilterSliders(
                     }
                     if (showSaveGalleryButton) {
                         Button(
+                            scale = ButtonDefaults.scale(focusedScale = 1f),
                             onClick = onClickSaveGallery,
                         ) {
                             Text(text = stringResource(R.string.save_for_album))
                         }
                     }
                     Button(
+                        scale = ButtonDefaults.scale(focusedScale = 1f),
                         onClick = { onChange(VideoFilter()) },
                     ) {
                         Text(text = stringResource(R.string.reset))

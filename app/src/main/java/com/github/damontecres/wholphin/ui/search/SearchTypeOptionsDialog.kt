@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.Switch
 import androidx.tv.material3.Text
 import com.github.damontecres.wholphin.R
@@ -61,6 +62,7 @@ fun SearchTypeOptionsDialogContent(
             items(searchableTypes) { searchableType ->
                 val checked = searchableType !in excludedSearchableTypes
                 ListItem(
+                    scale = ListItemDefaults.scale(focusedScale = 1f),
                     enabled = true,
                     selected = false,
                     onClick = { onClick.invoke(searchableType) },
@@ -79,6 +81,7 @@ fun SearchTypeOptionsDialogContent(
             if (discoverAvailable) {
                 item {
                     ListItem(
+                        scale = ListItemDefaults.scale(focusedScale = 1f),
                         enabled = true,
                         selected = false,
                         onClick = onClickDiscover,
